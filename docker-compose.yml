@@ -1,0 +1,49 @@
+networks:
+  wordpress:
+    name: wordpress
+    driver: bridge
+
+volumes:
+  app:
+    name: app
+  my:
+    name: my
+
+services:
+  webproxy:
+    container_name: webproxy
+    image: andreilc/nginx-proxy:latest
+    networks:
+      - wordpress
+    ports:
+      - 8080:8080
+    depends_on:
+      - webserver
+  
+  webserver:
+    container_name: webserver
+    image: wordpress
+    networks:
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: database
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpresspwd
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - app:/var/www/html
+    depends_on:
+      - database
+
+  database:
+    container_name: database
+    image: mysql:8.0.30
+    networks:
+      - wordpress
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpwd
+      MYSQL_USER: wordpress
+      MYSQL_PASSWORD: wordpresspwd
+      MYSQL_DATABASE: wordpress
+    volumes:
+      - my:/var/lib/mysql
