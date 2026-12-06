@@ -5,7 +5,7 @@ Vagrant.configure("2") do |config|
   config.vm.box = "debian/bookworm64"
   config.ssh.insert_key = false
   config.vm.hostname = "andrei.gabriel"
-  config.vm.network "private_network", ip: "192.168.56.116"
+  config.vm.network "private_network", ip: "192.168.56.161"
 
   config.vm.provider "virtualbox" do |vb|
     vb.memory = "1024"
