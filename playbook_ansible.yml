@@ -39,6 +39,12 @@
         src: docker-compose.yml
         dest: /opt/wordpress/docker-compose.yml
 
+    - name: Inserir o arquivo de variaveis do Docker Compose
+      copy:
+        src: .env
+        dest: /opt/wordpress/.env
+        mode: "0600"
+
     - name: Executar o Docker Compose
       command: docker compose up -d
       args:
