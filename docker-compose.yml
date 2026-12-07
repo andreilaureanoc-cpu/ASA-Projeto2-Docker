@@ -28,7 +28,7 @@ services:
     environment:
       WORDPRESS_DB_HOST: database
       WORDPRESS_DB_USER: wordpress
-      WORDPRESS_DB_PASSWORD: wordpresspwd
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - app:/var/www/html
@@ -41,9 +41,9 @@ services:
     networks:
       - wordpress
     environment:
-      MYSQL_ROOT_PASSWORD: rootpwd
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_USER: wordpress
-      MYSQL_PASSWORD: wordpresspwd
+      MYSQL_PASSWORD: ${WORDPRESS_DB_PASSWORD}
       MYSQL_DATABASE: wordpress
     volumes:
       - my:/var/lib/mysql
