@@ -39,11 +39,14 @@
         src: docker-compose.yml
         dest: /opt/wordpress/docker-compose.yml
 
-    - name: Inserir o arquivo de variaveis do Docker Compose
+    - name: Criar o arquivo de variaveis do Docker Compose
       copy:
-        src: .env
         dest: /opt/wordpress/.env
         mode: "0600"
+        force: no
+        content: |
+          MYSQL_ROOT_PASSWORD={{ lookup('password', '/dev/null length=20 chars=ascii_letters,digits') }}
+          WORDPRESS_DB_PASSWORD={{ lookup('password', '/dev/null length=20 chars=ascii_letters,digits') }}
 
     - name: Executar o Docker Compose
       command: docker compose up -d
