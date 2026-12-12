@@ -16,6 +16,12 @@
         name: docker
         state: started
         enabled: yes
+      
+    - name: Adicionar o usuario vagrant ao grupo docker
+      user:
+        name: vagrant
+        groups: docker
+        append: yes
 
     - name: Criar diretorio de plugins do Docker
       file:
@@ -47,7 +53,13 @@
         content: |
           MYSQL_ROOT_PASSWORD={{ lookup('password', '/dev/null length=20 chars=ascii_letters,digits') }}
           WORDPRESS_DB_PASSWORD={{ lookup('password', '/dev/null length=20 chars=ascii_letters,digits') }}
-
+    - name: Ajustar o dono do arquivo .env
+      file:
+        path: /opt/wordpress/.env
+        owner: vagrant
+        group: vagrant
+        mode: "0600"
+    
     - name: Executar o Docker Compose
       command: docker compose up -d
       args:
